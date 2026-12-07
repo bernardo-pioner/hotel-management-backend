@@ -38,7 +38,7 @@ Antes de iniciar, certifique-se de possuir:
 
 - Docker.
 - Docker Compose.
-- JDK 21.
+- JDK 25.
 - Maven (ou Maven Wrapper disponibilizado nos projetos).
 - Uma IDE com suporte a Java, como IntelliJ IDEA ou Eclipse.
 

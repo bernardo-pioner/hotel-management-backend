@@ -1,0 +1,107 @@
+services:
+  db-guests:
+    image: mysql:8.4
+    container_name: db-guests
+    environment:
+      MYSQL_DATABASE: guests_db
+      MYSQL_USER: guests_user
+      MYSQL_PASSWORD: guests_dev
+      MYSQL_ROOT_PASSWORD: root_dev
+    ports:
+      - "3307:3306"
+    volumes:
+      - guests_data:/var/lib/mysql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "guests_user", "-pguests_dev"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  db-rooms:
+    image: mysql:8.4
+    container_name: db-rooms
+    environment:
+      MYSQL_DATABASE: rooms_db
+      MYSQL_USER: rooms_user
+      MYSQL_PASSWORD: rooms_dev
+      MYSQL_ROOT_PASSWORD: root_dev
+    ports:
+      - "3308:3306"
+    volumes:
+      - rooms_data:/var/lib/mysql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "rooms_user", "-prooms_dev"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  db-reservations:
+    image: mysql:8.4
+    container_name: db-reservations
+    environment:
+      MYSQL_DATABASE: reservations_db
+      MYSQL_USER: reservations_user
+      MYSQL_PASSWORD: reservations_dev
+      MYSQL_ROOT_PASSWORD: root_dev
+    ports:
+      - "3309:3306"
+    volumes:
+      - reservations_data:/var/lib/mysql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "reservations_user", "-preservations_dev"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  db-payments:
+    image: mysql:8.4
+    container_name: db-payments
+    environment:
+      MYSQL_DATABASE: payments_db
+      MYSQL_USER: payments_user
+      MYSQL_PASSWORD: payments_dev
+      MYSQL_ROOT_PASSWORD: root_dev
+    ports:
+      - "3310:3306"
+    volumes:
+      - payments_data:/var/lib/mysql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "payments_user", "-ppayments_dev"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  db-reviews:
+    image: mysql:8.4
+    container_name: db-reviews
+    environment:
+      MYSQL_DATABASE: reviews_db
+      MYSQL_USER: reviews_user
+      MYSQL_PASSWORD: reviews_dev
+      MYSQL_ROOT_PASSWORD: root_dev
+    ports:
+      - "3311:3306"
+    volumes:
+      - reviews_data:/var/lib/mysql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "reviews_user", "-previews_dev"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  guests_data:
+  rooms_data:
+  reservations_data:
+  reviews_data:
+  payments_data:
